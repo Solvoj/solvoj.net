@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { privacyUrl, supportUrl } from '../data/imb-scanner';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The app this page belongs to, shown after "Solvoj" in the header. */
+  section?: { name: string; href: string };
+}
+const { title, description, section } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <div class="wrap bar">
+        <p class="brand">
+          <a href="/">Solvoj</a>
+          {section && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={section.href}>{section.name}</a>
+            </>
+          )}
+        </p>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <ul class="links">
+          <li><a href="/imb-scanner/">IMb Scanner</a></li>
+          <li><a href={supportUrl}>Support</a></li>
+          <li><a href={privacyUrl}>Privacy policy</a></li>
+        </ul>
+        <p>
+          IMb Scanner is not affiliated with or endorsed by the United States Postal Service.
+          USPS and Intelligent Mail are trademarks of the United States Postal Service.
+        </p>
+        <p>Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</p>
+        <p>© {new Date().getFullYear()} Solvoj</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header.site {
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    min-height: 3.75rem;
+  }
+  .brand {
+    margin: 0;
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-weight: 700;
+  }
+  .brand a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand a:hover {
+    text-decoration: underline;
+  }
+  .brand span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  footer.site {
+    margin-top: 5rem;
+    padding: 2.5rem 0 3rem;
+    background: var(--band);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+</style>

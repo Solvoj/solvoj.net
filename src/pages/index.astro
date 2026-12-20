@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import icon from '../assets/imb-scanner/icon.png';
+---
+<Base
+  title="Solvoj"
+  description="Solvoj makes small apps that do one job well and keep your data on your device. IMb Scanner reads USPS Intelligent Mail barcodes."
+>
+  <section class="wrap intro">
+    <h1>Small apps that do one job well</h1>
+    <p class="lede">Solvoj makes focused tools that work on your device and keep your data there.</p>
+  </section>
+
+  <section class="wrap">
+    <article class="app">
+      <Image src={icon} alt="" width={96} height={96} class="icon" />
+      <div>
+        <h2><a href="/imb-scanner/">IMb Scanner</a></h2>
+        <p>
+          Reads USPS Intelligent Mail barcodes with your phone’s camera and shows what they contain:
+          the Mailer ID, service type, serial number and routing ZIP Code. Free, offline, with no ads
+          and no account.
+        </p>
+        <StoreBadges campaign="home" />
+      </div>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: 2.5rem;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    max-width: 48rem;
+    padding: 1.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+  .app h2 a {
+    color: inherit;
+  }
+  .icon {
+    border-radius: 22%;
+    width: 80px;
+    height: 80px;
+  }
+  @media (max-width: 30rem) {
+    .app {
+      grid-template-columns: 1fr;
+      padding: 1.25rem;
+    }
+  }
+</style>

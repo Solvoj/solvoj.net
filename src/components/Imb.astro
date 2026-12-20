@@ -1,0 +1,90 @@
+---
+/**
+ * An Intelligent Mail barcode drawn from its bars (F full, A ascender, D descender, T tracker),
+ * with the fields of its 31 digits beneath. The fields are marked on the digits, not on the bars:
+ * the whole number is encoded across all 65 bars, so no bar belongs to one field.
+ */
+interface Field {
+  label: string;
+  digits: string;
+}
+interface Props {
+  bars: string;
+  fields: Field[];
+  caption?: string;
+}
+const { bars, fields, caption } = Astro.props;
+
+const PITCH = 2.3;
+const WIDTH = 1;
+const span: Record<string, [number, number]> = { F: [0, 12], A: [0, 8], D: [4, 12], T: [4, 8] };
+const rects = [...bars].map((b, i) => {
+  const [y1, y2] = span[b];
+  return { x: +(i * PITCH).toFixed(2), y: y1, h: y2 - y1 };
+});
+const viewWidth = +((bars.length - 1) * PITCH + WIDTH).toFixed(2);
+const number = fields.map((f) => f.digits.replace(/\s/g, '')).join('');
+---
+<figure class="imb">
+  <svg
+    class="bars"
+    viewBox={`0 0 ${viewWidth} 12`}
+    preserveAspectRatio="none"
+    role="img"
+    aria-label={`An Intelligent Mail barcode of ${bars.length} bars, encoding ${number}`}
+  >
+    {rects.map((r) => <rect x={r.x} y={r.y} width={WIDTH} height={r.h} />)}
+  </svg>
+  <dl class="fields">
+    {fields.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.digits}</dd>
+      </div>
+    ))}
+  </dl>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .imb {
+    margin: 0;
+  }
+  .bars {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 148 / 13;
+    fill: var(--ink);
+  }
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.5rem;
+    margin: 1.75rem 0 0;
+  }
+  .fields div {
+    display: flex;
+    flex-direction: column-reverse;
+    border-top: 4px solid var(--mark);
+    padding-top: 0.4rem;
+  }
+  .fields dd {
+    margin: 0;
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .fields dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-top: 0.2rem;
+  }
+  figcaption {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+</style>

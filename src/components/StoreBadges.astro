@@ -1,0 +1,43 @@
+---
+import { appStoreUrl, playUrl } from '../data/imb-scanner';
+
+interface Props {
+  /** Names this link in the stores' campaign reports, e.g. "app-page". */
+  campaign: string;
+}
+const { campaign } = Astro.props;
+---
+<ul class="badges">
+  <li>
+    <a href={playUrl(campaign)}>
+      <img src="/badges/google-play.png" width="564" height="168" alt="Get it on Google Play" />
+    </a>
+  </li>
+  <li>
+    <a href={appStoreUrl(campaign)}>
+      <img src="/badges/app-store.svg" width="120" height="40" alt="Download on the App Store" />
+    </a>
+  </li>
+</ul>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .badges a {
+    display: block;
+    border-radius: 9px;
+  }
+  /* Both badges are cropped to their edges, so the same height makes them the same size. */
+  .badges img {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+</style>
