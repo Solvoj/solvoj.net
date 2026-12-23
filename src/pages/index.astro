@@ -1,13 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import News from '../components/News.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import icon from '../assets/imb-scanner/icon.png';
 ---
 <Base
   title="Solvoj"
-  description="Solvoj makes small apps that do one job well and keep your data on your device. IMb Scanner reads USPS Intelligent Mail barcodes."
+  description="Solvoj makes small apps that do one job well and keep your data on your device. IMb Scanner reads USPS Intelligent Mail barcodes and the barcodes on USPS package, tray and container labels."
 >
+  <News />
   <section class="wrap intro">
     <h1>Small apps that do one job well</h1>
     <p class="lede">Solvoj makes focused tools that work on your device and keep your data there.</p>
@@ -20,7 +22,8 @@ import icon from '../assets/imb-scanner/icon.png';
         <h2><a href="/imb-scanner/">IMb Scanner</a></h2>
         <p>
           Reads USPS Intelligent Mail barcodes with your phone’s camera and shows what they contain:
-          the Mailer ID, service type, serial number and routing ZIP Code. Free, offline, with no ads
+          the Mailer ID, service type, serial number and routing ZIP Code. It reads the barcodes on USPS
+          package, tray and container labels too. Free, offline, with no ads
           and no account.
         </p>
         <StoreBadges campaign="home" />

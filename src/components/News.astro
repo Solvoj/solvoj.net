@@ -1,0 +1,47 @@
+---
+import { news } from '../data/news';
+---
+{news && (
+  <aside class="news" aria-label="What’s new">
+    <div class="wrap">
+      <p>
+        <span class="tag">New</span>
+        <strong>{news.title}.</strong> {news.text}{' '}
+        <a href={news.href}>{news.link}</a>
+      </p>
+    </div>
+  </aside>
+)}
+
+<style>
+  .news {
+    background: var(--mark);
+    color: #0b2417;
+  }
+  .news p {
+    margin: 0;
+    max-width: none;
+    padding: 0.85rem 0;
+  }
+  .news a {
+    color: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    background: #0b2417;
+    color: #a4f2c1;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .news {
+      color: #ffffff;
+      background: #1f5a3d;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import News from '../../components/News.astro';
 import StoreBadges from '../../components/StoreBadges.astro';
 import Imb from '../../components/Imb.astro';
 import screenScan from '../../assets/imb-scanner/screen-1.png';
@@ -27,9 +28,11 @@ const screens = [
 ---
 <Base
   title="IMb Scanner: read USPS Intelligent Mail barcodes with your phone"
-  description="IMb Scanner reads the USPS Intelligent Mail barcode on letters and flats and shows its Mailer ID, STID, serial number and routing ZIP Code. Free, offline, no ads, no account. Android and iPhone."
+  description="IMb Scanner reads the USPS Intelligent Mail barcode on letters and flats and shows its Mailer ID, STID, serial number and routing ZIP Code. It also reads USPS package, tray and container labels. Free, offline, no ads, no account. Android and iPhone."
   section={{ name: 'IMb Scanner', href: '/imb-scanner/' }}
 >
+  <News />
+
   <section class="wrap hero">
     <h1>Read what an Intelligent Mail barcode says</h1>
     <p class="lede">
@@ -52,13 +55,24 @@ const screens = [
   </section>
 
   <section class="wrap block">
-    <h2>What a scan shows</h2>
+    <h2>What a scan of an IMb shows</h2>
     <ul>
       <li>The full barcode number</li>
       <li>The Barcode ID, Service Type ID (STID), Mailer ID (MID) and serial number</li>
       <li>The routing ZIP Code with its city and state, and the delivery point</li>
       <li>The mail class, and the services the barcode requests, such as address correction and IMb Tracing</li>
       <li>Whether any bars had to be corrected to read it, a sign the print may need a look</li>
+    </ul>
+  </section>
+
+  <section class="wrap block" id="labels">
+    <h2>It reads USPS labels too</h2>
+    <p>Point the camera at the barcode on a label, as you do with an IMb:</p>
+    <ul>
+      <li>Packages (IMpb): service, destination ZIP Code, Mailer ID and tracking number, with a link to USPS Tracking</li>
+      <li>Trays and sacks: contents, destination and Mailer ID</li>
+      <li>Pallets and containers (IMcb): Mailer ID and serial number</li>
+      <li>Routing barcodes, and international items (UPU S10)</li>
     </ul>
   </section>
 
@@ -87,8 +101,8 @@ const screens = [
     <h2>Free, with an optional Pro</h2>
     <p>
       Scanning and History are free, with no limit on scans. IMb Scanner Pro, a one-time purchase,
-      adds tools for working with many readings: filter History by date, Mailer ID, mail class and
-      state, search it by Mailer ID, serial number or ZIP Code, and export readings as a CSV file for
+      adds tools for working with many readings: filter History by date, barcode type, Mailer
+      ID, mail class and state, search it by Mailer ID, serial number, tracking number or ZIP Code, and export readings as a CSV file for
       spreadsheets or email. There’s no subscription.
     </p>
   </section>
@@ -105,7 +119,8 @@ const screens = [
     <h2>What it doesn’t do</h2>
     <p>
       IMb Scanner decodes what the barcode itself says. It doesn’t track mail or show where a piece
-      is, and it reads only IMb, not package barcodes or POSTNET.
+      is: for a package, it can open USPS Tracking in your browser. It doesn’t read POSTNET or other
+      carriers’ barcodes.
     </p>
     <StoreBadges campaign="app-page-end" />
   </section>
