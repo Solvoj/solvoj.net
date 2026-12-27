@@ -1,5 +1,6 @@
 """Draws public/og/imb-scanner.png, the 1200x630 image link previews show
-(Open Graph and X cards), from the app icon and two of the page's screenshots.
+(Open Graph and X cards), from the app icon and two IMb screenshots: the page's reading card and
+the details screen (tools/og-image/imb-details.png, Play screenshot 5).
 Run from the site's folder: python3 tools/og-image/make.py (needs Pillow)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -39,7 +40,7 @@ d.text((72, 560), 'solvoj.net', font=font(False, 24), fill=MUTED)
 # Two phones, the second lower, bleeding off the bottom edge.
 # The text column ends near x = 580; the phones sit right of it.
 p1 = phone(f'{A}/screen-2.png', 540)
-p2 = phone(f'{A}/label-package.png', 540)
+p2 = phone('tools/og-image/imb-details.png', 540)  # an IMb reading's details (Play screenshot 5)
 img.paste(p1, (612, 64), p1)
 img.paste(p2, (W - p2.width - 36, 130), p2)
 os.makedirs('public/og', exist_ok=True)

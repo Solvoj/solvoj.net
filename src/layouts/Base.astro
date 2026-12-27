@@ -14,7 +14,7 @@ const { title, description, section, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // The picture link previews show (tools/og-image/make.py draws it).
 const image = new URL('/og/imb-scanner.png', Astro.site);
-const imageAlt = 'IMb Scanner: read what an Intelligent Mail barcode says. Two phone screens, an envelope’s reading and a package label’s.';
+const imageAlt = 'IMb Scanner: read what an Intelligent Mail barcode says. Two phone screens: an envelope’s reading, and its details with the barcode.';
 ---
 <!doctype html>
 <html lang="en">
