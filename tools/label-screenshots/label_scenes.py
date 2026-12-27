@@ -44,3 +44,27 @@ label((236,234,228),(250,250,247),
   [(L(96),-228,'REGISTERED',22),(L(96),-198,'RECOMMANDÉ',14),(L(20),-140,'FROM: UNITED STATES',12)],
   'RR123456785US','RR 123 456 785 US',badge=rbadge).save(f'{out}/17_s10_registered.png')
 print('ok')
+
+# A package label whose barcode is the IMmb's Data Matrix. The emulator reads a
+# Data Matrix for real, so this one needs no fakeLabel. The symbol comes from the
+# app repo's LabelSamplesTest (build/label-check/png/immb_priority.png, one pixel
+# per module), in GS1 form, as on a real label.
+def immb_label(symbol_png):
+    img=Image.new('RGB',(CANVAS[0]*K,CANVAS[1]*K),(172,132,88)); d=ImageDraw.Draw(img)
+    cx,cy,_=strip_centre(); strip=STRIP[1]-STRIP[0]; ink=(25,25,25)
+    left,right=cx-strip*0.46,cx+strip*0.46
+    d.rectangle([left*K,(cy-250)*K,right*K,(cy+170)*K],fill=(250,250,247))
+    d.text(((left+16)*K,(cy-240)*K),'IMB SCANNER\n1 SAMPLE WAY\nTESTVILLE NJ 07070',font=font(11),fill=ink)
+    d.text(((left+60)*K,(cy-180)*K),'SAMPLE RECIPIENT\n123 MAIN ST\nWASHINGTON DC 20260-0004',font=font(16),fill=ink)
+    d.rectangle([left*K,(cy-92)*K,right*K,(cy-88)*K],fill=ink)
+    d.text(((left+20)*K,(cy-76)*K),'USPS TRACKING #',font=font(16),fill=ink)
+    sym=Image.open(symbol_png).convert('L'); size=150  # the PNG has a 10-module quiet zone round 20 modules, so the symbol is 75 px
+    sym=sym.resize((size*K,size*K),Image.Resampling.NEAREST)
+    img.paste(sym.convert('RGB'),(round((cx-size/2)*K),round((cy-size/2)*K)))
+    d.text(((left+20)*K,(cy+76)*K),'9205 5901 2345 6712 3456 70',font=font(15),fill=ink)
+    d.rectangle([left*K,(cy+110)*K,right*K,(cy+114)*K],fill=ink)
+    return downscale(img)
+
+repo=os.environ.get('IMB_REPO','../imb-reader-android')
+immb_label(os.path.join(repo,'build','label-check','png','immb_priority.png')).save(f'{out}/18_immb_label.png')
+print('immb ok')

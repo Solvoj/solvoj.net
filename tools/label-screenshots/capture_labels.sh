@@ -30,6 +30,20 @@ card() { # scene, fake text, shot name
     pause 2
     shot "$3"
 }
+# A Data Matrix the emulator reads for real: no fakeLabel, a true outline.
+real() { # scene, shot name
+    feed "$1"; clear_log
+    "$ADB" shell am force-stop "$PKG"
+    "$ADB" shell pm clear "$PKG" > /dev/null
+    "$ADB" shell pm grant "$PKG" android.permission.CAMERA
+    "$ADB" shell am start -n "$PKG/.ImbReaderMainActivity" --ez fakeTorch true --es fakePro owned > /dev/null
+    wait_text "Scan next" 60
+    pause 2
+    shot "$2"
+}
+real 18_immb_label immb
+tap_text "Full details"; wait_text "Barcode" 20; pause 1.5; shot immb-details
+${ONLY_IMMB:+exit 0}
 card 15_tray_label 202602421123456000000451 tray
 tap_text "Full details"; wait_text "Barcode" 20; pause 1.5; shot tray-details
 card 16_pallet_placard 99M123456ABC123456789 pallet
