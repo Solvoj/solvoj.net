@@ -11,6 +11,24 @@ import labelPackage from '../../assets/imb-scanner/label-package.png';
 import labelTray from '../../assets/imb-scanner/label-tray.png';
 import labelPallet from '../../assets/imb-scanner/label-pallet.png';
 import labelS10 from '../../assets/imb-scanner/label-s10.png';
+import { appStoreListing, playListing } from '../../data/imb-scanner';
+
+const description = 'IMb Scanner reads the USPS Intelligent Mail barcode on letters and flats and shows its Mailer ID, STID, serial number and routing ZIP Code. It also reads USPS package, tray and container labels. Free, offline, no ads, no account. Android and iPhone.';
+
+// No rating here: Google shows stars only from real ratings, and the stores hold those.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'IMb Scanner',
+  description,
+  url: 'https://solvoj.net/imb-scanner/',
+  image: 'https://solvoj.net/og/imb-scanner.png',
+  operatingSystem: 'Android, iOS',
+  applicationCategory: 'BusinessApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Solvoj', url: 'https://solvoj.net/' },
+  sameAs: [playListing, appStoreListing],
+};
 
 // USPS's sample from its IMb specification (USPS-B-3200), encoded by daft-reader-decoder.
 const sample = {
@@ -39,7 +57,8 @@ const labelScreens = [
 ---
 <Base
   title="IMb Scanner: read USPS Intelligent Mail barcodes with your phone"
-  description="IMb Scanner reads the USPS Intelligent Mail barcode on letters and flats and shows its Mailer ID, STID, serial number and routing ZIP Code. It also reads USPS package, tray and container labels. Free, offline, no ads, no account. Android and iPhone."
+  description={description}
+  jsonLd={jsonLd}
   section={{ name: 'IMb Scanner', href: '/imb-scanner/' }}
 >
   <News />

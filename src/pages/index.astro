@@ -6,6 +6,13 @@ import StoreBadges from '../components/StoreBadges.astro';
 import icon from '../assets/imb-scanner/icon.png';
 ---
 <Base
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Solvoj',
+    url: 'https://solvoj.net/',
+    logo: 'https://solvoj.net/favicon.svg',
+  }}
   title="Solvoj"
   description="Solvoj makes small apps that do one job well and keep your data on your device. IMb Scanner reads USPS Intelligent Mail barcodes and the barcodes on USPS package, tray and container labels."
 >

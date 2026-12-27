@@ -7,9 +7,14 @@ interface Props {
   description: string;
   /** The app this page belongs to, shown after "Solvoj" in the header. */
   section?: { name: string; href: string };
+  /** Structured data (schema.org) for search engines, written as JSON-LD. */
+  jsonLd?: object;
 }
-const { title, description, section } = Astro.props;
+const { title, description, section, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The picture link previews show (tools/og-image/make.py draws it).
+const image = new URL('/og/imb-scanner.png', Astro.site);
+const imageAlt = 'IMb Scanner: read what an Intelligent Mail barcode says. Two phone screens, an envelope’s reading and a package label’s.';
 ---
 <!doctype html>
 <html lang="en">
@@ -24,6 +29,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Solvoj" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

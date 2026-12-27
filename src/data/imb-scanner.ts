@@ -18,5 +18,9 @@ export function appStoreUrl(campaign: string): string {
   return `https://apps.apple.com/us/app/imb-scanner-mail-barcodes/id${APP_STORE_ID}?${params}`;
 }
 
+/** The store listings with no campaign tag, for structured data. */
+export const playListing = `https://play.google.com/store/apps/details?id=${PLAY_ID}`;
+export const appStoreListing = `https://apps.apple.com/us/app/imb-scanner-mail-barcodes/id${APP_STORE_ID}`;
+
 export const supportUrl = 'https://solvoj.github.io/legal/imb-scanner/support/';
 export const privacyUrl = 'https://solvoj.github.io/legal/imb-scanner/privacy/';
