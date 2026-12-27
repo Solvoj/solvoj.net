@@ -7,6 +7,10 @@ import Imb from '../../components/Imb.astro';
 import screenScan from '../../assets/imb-scanner/screen-1.png';
 import screenReading from '../../assets/imb-scanner/screen-2.png';
 import screenHistory from '../../assets/imb-scanner/screen-3.png';
+import labelPackage from '../../assets/imb-scanner/label-package.png';
+import labelTray from '../../assets/imb-scanner/label-tray.png';
+import labelPallet from '../../assets/imb-scanner/label-pallet.png';
+import labelS10 from '../../assets/imb-scanner/label-s10.png';
 
 // USPS's sample from its IMb specification (USPS-B-3200), encoded by daft-reader-decoder.
 const sample = {
@@ -24,6 +28,13 @@ const screens = [
   { src: screenScan, alt: 'The scanner, with an envelope’s barcode inside the frame', caption: 'Line up the barcode inside the frame.' },
   { src: screenReading, alt: 'A reading: mail class, the full barcode number, Mailer ID, serial number, ZIP Code with city and state, and delivery point', caption: 'Every field, and the city and state of the ZIP Code.' },
   { src: screenHistory, alt: 'History, listing today’s readings with their mail class, Mailer ID and city', caption: 'Each reading is kept in History, grouped by day.' },
+];
+
+const labelScreens = [
+  { src: labelPackage, alt: 'A package label’s reading: Priority Mail with USPS Tracking, its tracking number drawn as a barcode, and a link to USPS.com', caption: 'A package: its service and tracking number, with a link to USPS Tracking.' },
+  { src: labelTray, alt: 'A tray label’s reading: FCM Letters, Automation, to ZIP Code 20260 in Washington, DC, with its contents code, Mailer ID and serial number', caption: 'A tray: its contents, destination and Mailer ID.' },
+  { src: labelPallet, alt: 'A pallet placard’s reading: a container barcode with its Mailer ID and serial number', caption: 'A pallet placard: the Mailer ID and serial number.' },
+  { src: labelS10, alt: 'An international registered letter’s reading: UPU S10 number RR 123 456 785 US, posted in the US', caption: 'An international item: its service and country.' },
 ];
 ---
 <Base
@@ -65,17 +76,6 @@ const screens = [
     </ul>
   </section>
 
-  <section class="wrap block" id="labels">
-    <h2>It reads USPS labels too</h2>
-    <p>Point the camera at the barcode on a label, as you do with an IMb:</p>
-    <ul>
-      <li>Packages (IMpb): service, destination ZIP Code, Mailer ID and tracking number, with a link to USPS Tracking</li>
-      <li>Trays and sacks: contents, destination and Mailer ID</li>
-      <li>Pallets and containers (IMcb): Mailer ID and serial number</li>
-      <li>Routing barcodes, and international items (UPU S10)</li>
-    </ul>
-  </section>
-
   <section class="wrap">
     <ul class="screens">
       {screens.map((s) => (
@@ -88,6 +88,31 @@ const screens = [
       ))}
     </ul>
   </section>
+
+  <section class="wrap block" id="labels">
+    <h2>It reads USPS labels too</h2>
+    <p>Point the camera at the barcode on a label, as you do with an IMb:</p>
+    <ul>
+      <li>Packages (IMpb): service, destination ZIP Code, Mailer ID and tracking number, with a link to USPS Tracking</li>
+      <li>Trays and sacks: contents, destination and Mailer ID</li>
+      <li>Pallets and containers (IMcb): Mailer ID and serial number</li>
+      <li>Routing barcodes, and international items (UPU S10)</li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <ul class="screens four">
+      {labelScreens.map((s) => (
+        <li>
+          <figure>
+            <Image src={s.src} alt={s.alt} widths={[280, 560]} sizes="(max-width: 40rem) 70vw, 280px" />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
 
   <section class="wrap block">
     <h2>Check a mailing before it goes out</h2>
@@ -158,6 +183,12 @@ const screens = [
     flex: 0 0 auto;
     width: min(70vw, 280px);
     scroll-snap-align: start;
+  }
+  /* Four across the column on wide screens; on phones they scroll like the others. */
+  @media (min-width: 60rem) {
+    .screens.four li {
+      width: calc((100% - 4.5rem) / 4);
+    }
   }
   .screens figure {
     margin: 0;

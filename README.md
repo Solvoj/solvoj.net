@@ -37,6 +37,7 @@ Search engines: Google Search Console and Bing Webmaster Tools. Bing's ownership
 
 ## Assets
 
-- `src/assets/imb-scanner/`: the app icon and three phone screenshots, copied from `imb-reader-android/fastlane/metadata/android/en-US/images/`.
+- `src/assets/imb-scanner/`: the app icon and three phone screenshots (`screen-*.png`), copied from `imb-reader-android/fastlane/metadata/android/en-US/images/`.
+- `src/assets/imb-scanner/label-*.png`: four label readings, captured on the emulator with `tools/label-screenshots/` (IMb Scanner 1.8.1). From this folder, with the app repo beside it and its emulator booted and the debug app installed (its `tools/emulator/README.md`): `python3 tools/label-screenshots/label_scenes.py ../imb-reader-android/build/emulator/scenes` (needs Pillow), then `tools/label-screenshots/capture_labels.sh OUT_DIR`. The scenes are drawn labels; the app is told each barcode's text through the debug build's `fakeLabel`, as the store screenshots are.
 - `public/badges/`: the official store badges. Google Play's PNG is cropped to the badge's edges (its 41 px transparent margin removed); Apple's SVG is as downloaded from developer.apple.com.
 - The barcode on `/imb-scanner/` is USPS's sample from the IMb specification (USPS-B-3200), encoded by daft-reader-decoder.
