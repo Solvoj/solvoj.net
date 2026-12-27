@@ -31,7 +31,9 @@ bun --bun run dev       # http://localhost:4321
 bun --bun run build     # into dist/
 ```
 
-Pushing to `main` builds and deploys through `.github/workflows/deploy.yml`.
+Pushing to `main` builds and deploys through `.github/workflows/deploy.yml`. After each deploy, its `indexnow` job sends every page in the sitemap to IndexNow (Bing, Yandex and others). The key is the file `public/e6f54b2e5c20acd4f4a47c9c443a8b88.txt`, public by design; to change it, rename the file, put the new key in it and in the job's `KEY`.
+
+Search engines: Google Search Console and Bing Webmaster Tools. Bing's ownership file is `public/BingSiteAuth.xml`; keep it.
 
 ## Assets
 

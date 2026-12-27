@@ -36,3 +36,33 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing, Yandex and the other IndexNow engines that the site's pages
+  # changed. The key is public by design: public/e6f54b2e5c20acd4f4a47c9c443a8b88.txt proves the site is ours.
+  # Every page in the sitemap is sent; the site is small. A failure here never
+  # fails the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      HOST: solvoj.net
+      KEY: e6f54b2e5c20acd4f4a47c9c443a8b88
+    steps:
+      - name: Submit the sitemap's pages
+        run: |
+          set -euo pipefail
+          # Wait until Pages serves the key file.
+          for i in $(seq 1 30); do
+            [ "$(curl -fsS "https://$HOST/$KEY.txt" || true)" = "$KEY" ] && break
+            sleep 10
+          done
+          urls=$(curl -fsS "https://$HOST/sitemap-0.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
+          echo "$urls"
+          body=$(jq -n --arg host "$HOST" --arg key "$KEY" --arg list "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($list | split("\n") | map(select(length > 0)))}')
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          cat response.txt; echo "HTTP $code"
+          # 200 accepted, 202 accepted while the key is checked.
+          [ "$code" = 200 ] || [ "$code" = 202 ]
